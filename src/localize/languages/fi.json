@@ -1,0 +1,130 @@
+{
+    "common": {
+        "name": "Aurinko ja kuu",
+        "description": "Auringon ja kuun kulku taivaalla, nousut ja laskut, päivän pituus ja kuun vaiheet",
+        "nothing_shown": "Valitse näytettävät tiedot kortin asetuksista",
+        "no_place": "Kodin sijaintia ei ole asetettu Home Assistantiin"
+    },
+    "error": {
+        "configuration": "Kortin asetukset eivät kelpaa",
+        "option": "Virheellinen {option}. Sen on oltava {values}."
+    },
+    "title": {
+        "both": "Aurinko ja kuu",
+        "sun": "Aurinko",
+        "moon": "Kuu"
+    },
+    "light": {
+        "day": "Päivä",
+        "twilight": "Hämärä",
+        "night": "Yö"
+    },
+    "moon": {
+        "up": "Näkyvissä",
+        "down": "Ei näy",
+        "lit": "{percent} valaistu"
+    },
+    "event": {
+        "sun_rises": "Aurinko nousee {when}",
+        "sun_sets": "Aurinko laskee {when}",
+        "moon_rises": "Kuu nousee {when}",
+        "moon_sets": "Kuu laskee {when}",
+        "soon": "{event}, {span} päästä",
+        "rises": "Nousee {when}",
+        "sets": "Laskee {when}"
+    },
+    "when": {
+        "today": "klo {time}",
+        "day": "{day} klo {time}",
+        "date": "{date}"
+    },
+    "sun": {
+        "midnight_sun": "Yötön yö",
+        "polar_night": "Kaamos",
+        "never_sets": "Ei laske",
+        "never_rises": "Ei nouse",
+        "longer": "+{minutes} min eilisestä",
+        "shorter": "−{minutes} min eilisestä",
+        "same": "sama kuin eilen",
+        "highest": "Korkeimmillaan {height}°",
+        "twilight": "Hämärä {from}–{to}",
+        "twilight_from": "Hämärä {from} alkaen",
+        "twilight_to": "Hämärä {to} asti",
+        "twilight_all_night": "Hämärä koko yön",
+        "no_twilight": "Ei hämärää"
+    },
+    "duration": {
+        "minutes": "{minutes} min",
+        "hours": "{hours} t",
+        "both": "{hours} t {minutes} min"
+    },
+    "place": {
+        "at": "{height}° {direction}",
+        "now": "Nyt {at}",
+        "now_down": "Nyt horisontin alla",
+        "sun": "Aurinko {at}",
+        "sun_down": "Aurinko horisontin alla",
+        "moon": "Kuu {at}",
+        "moon_down": "Kuu horisontin alla"
+    },
+    "direction": {
+        "n": "pohjoisessa",
+        "ne": "koillisessa",
+        "e": "idässä",
+        "se": "kaakossa",
+        "s": "etelässä",
+        "sw": "lounaassa",
+        "w": "lännessä",
+        "nw": "luoteessa",
+        "letters": "P I E L"
+    },
+    "phase": {
+        "new_moon": "Uusikuu",
+        "waxing_crescent": "Kasvava sirppi",
+        "first_quarter": "Puolikuu",
+        "waxing_gibbous": "Kasvava kuu",
+        "full_moon": "Täysikuu",
+        "waning_gibbous": "Vähenevä kuu",
+        "last_quarter": "Puolikuu",
+        "waning_crescent": "Vähenevä sirppi"
+    },
+    "chart": {
+        "day": "Päivä",
+        "year": "Vuosi",
+        "day_label": "Vuorokauden kulku",
+        "year_label": "Päivän pituus vuoden aikana",
+        "compass_label": "Taivas ylhäältä katsottuna"
+    },
+    "editor": {
+        "layout": "Asettelu",
+        "layout_full": "Täysi",
+        "layout_line": "Rivi",
+        "bodies": "Kortti kertoo",
+        "bodies_both": "Auringosta ja kuusta",
+        "bodies_sun": "Auringosta",
+        "bodies_moon": "Kuusta",
+        "show_header": "Otsikkorivi",
+        "title": "Otsikko",
+        "title_helper": "Tyhjäksi jätettynä otsikkona näytetään {title}. Jos sisällöksi asetetaan välilyönti, otsikko piilotetaan ja sen paikalla näytetään seuraava nousu tai lasku.",
+        "icon_mode": "Kuvake",
+        "icon_mode_auto": "Automaattinen",
+        "icon_mode_custom": "Oma",
+        "icon": "Oma kuvake",
+        "icon_helper": "Tyhjäksi jätettynä kuvaketta ei näytetä",
+        "icon_color": "Väritä kuvake tilan mukaan",
+        "shown": "Näytettävät tiedot",
+        "show_day": "Vuorokauden kulku",
+        "show_compass": "Taivas ylhäältä katsottuna",
+        "show_sun": "Auringon tiedot",
+        "show_moon": "Kuun tiedot",
+        "show_phases": "Seuraavat kuun vaiheet",
+        "day_style": "Vuorokauden kulun esitystapa",
+        "day_style_chart": "Kaavio",
+        "day_style_bar": "Palkki",
+        "chart_rows": "Kaavion korkeus riveinä",
+        "show_year": "Vuoden näyttävä painike",
+        "moon_size": "Kuun kuva",
+        "moon_size_large": "Suuri",
+        "moon_size_small": "Pieni"
+    }
+}

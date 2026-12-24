@@ -1,0 +1,25 @@
+{
+    "clock": "2027-05-14T20:30:00+03:00",
+    "states": {},
+    "shots": [
+        { "name": "day", "width": 500, "card": { "type": "custom:sun-and-moon-card" } },
+        {
+            "name": "compass",
+            "width": 500,
+            "card": { "type": "custom:sun-and-moon-card", "show_compass": true, "moon_size": "small", "chart_rows": 1 }
+        },
+        {
+            "name": "year",
+            "width": 500,
+            "card": { "type": "custom:sun-and-moon-card", "show_moon": false, "show_phases": false },
+            "clicks": [{ "selector": ".look-pill:last-child" }]
+        },
+        {
+            "name": "bars",
+            "width": 500,
+            "card": { "type": "custom:sun-and-moon-card", "day_style": "bar", "moon_size": "small", "show_phases": false }
+        },
+        { "name": "moon", "width": 500, "card": { "type": "custom:sun-and-moon-card", "bodies": "moon", "show_day": false } },
+        { "name": "line", "width": 500, "card": { "type": "custom:sun-and-moon-card", "layout": "line" } }
+    ]
+}

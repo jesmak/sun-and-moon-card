@@ -1,0 +1,130 @@
+{
+    "common": {
+        "name": "Sun and moon",
+        "description": "The sun's and the moon's paths across the sky, rise and set times, the day's length and the moon's phases",
+        "nothing_shown": "Choose details in the card's settings",
+        "no_place": "The home's location is not set in Home Assistant"
+    },
+    "error": {
+        "configuration": "The card's configuration is not valid",
+        "option": "Invalid {option}. It must be {values}."
+    },
+    "title": {
+        "both": "Sun and moon",
+        "sun": "Sun",
+        "moon": "Moon"
+    },
+    "light": {
+        "day": "Day",
+        "twilight": "Twilight",
+        "night": "Night"
+    },
+    "moon": {
+        "up": "Up",
+        "down": "Not up",
+        "lit": "{percent} lit"
+    },
+    "event": {
+        "sun_rises": "Sun rises {when}",
+        "sun_sets": "Sun sets {when}",
+        "moon_rises": "Moon rises {when}",
+        "moon_sets": "Moon sets {when}",
+        "soon": "{event}, in {span}",
+        "rises": "Rises {when}",
+        "sets": "Sets {when}"
+    },
+    "when": {
+        "today": "at {time}",
+        "day": "{day} at {time}",
+        "date": "on {date}"
+    },
+    "sun": {
+        "midnight_sun": "Midnight sun",
+        "polar_night": "Polar night",
+        "never_sets": "Doesn't set",
+        "never_rises": "Doesn't rise",
+        "longer": "+{minutes} min vs yesterday",
+        "shorter": "−{minutes} min vs yesterday",
+        "same": "same as yesterday",
+        "highest": "Highest at {height}°",
+        "twilight": "Light {from}–{to}",
+        "twilight_from": "Light from {from}",
+        "twilight_to": "Light until {to}",
+        "twilight_all_night": "Twilight all night",
+        "no_twilight": "No twilight"
+    },
+    "duration": {
+        "minutes": "{minutes} min",
+        "hours": "{hours} h",
+        "both": "{hours} h {minutes} min"
+    },
+    "place": {
+        "at": "{height}° in the {direction}",
+        "now": "{at}",
+        "now_down": "Below the horizon",
+        "sun": "Sun {at}",
+        "sun_down": "Sun below the horizon",
+        "moon": "Moon {at}",
+        "moon_down": "Moon below the horizon"
+    },
+    "direction": {
+        "n": "north",
+        "ne": "northeast",
+        "e": "east",
+        "se": "southeast",
+        "s": "south",
+        "sw": "southwest",
+        "w": "west",
+        "nw": "northwest",
+        "letters": "N E S W"
+    },
+    "phase": {
+        "new_moon": "New moon",
+        "waxing_crescent": "Waxing crescent",
+        "first_quarter": "First quarter",
+        "waxing_gibbous": "Waxing gibbous",
+        "full_moon": "Full moon",
+        "waning_gibbous": "Waning gibbous",
+        "last_quarter": "Last quarter",
+        "waning_crescent": "Waning crescent"
+    },
+    "chart": {
+        "day": "Day",
+        "year": "Year",
+        "day_label": "The course of the day",
+        "year_label": "The day's length through the year",
+        "compass_label": "The sky seen from above"
+    },
+    "editor": {
+        "layout": "Layout",
+        "layout_full": "Full",
+        "layout_line": "Line",
+        "bodies": "The card tells of",
+        "bodies_both": "The sun and the moon",
+        "bodies_sun": "The sun",
+        "bodies_moon": "The moon",
+        "show_header": "Header",
+        "title": "Title",
+        "title_helper": "Left empty, the title shown is {title}. If a space is set as its content, the title is hidden and the next rising or setting is shown in its place.",
+        "icon_mode": "Icon",
+        "icon_mode_auto": "Automatic",
+        "icon_mode_custom": "Custom",
+        "icon": "Custom icon",
+        "icon_helper": "Left empty, no icon is shown",
+        "icon_color": "Colour the icon by state",
+        "shown": "Details shown",
+        "show_day": "The course of the day",
+        "show_compass": "The sky seen from above",
+        "show_sun": "The sun's details",
+        "show_moon": "The moon's details",
+        "show_phases": "The moon's next phases",
+        "day_style": "How the day is shown",
+        "day_style_chart": "Chart",
+        "day_style_bar": "Bar",
+        "chart_rows": "The chart's height in rows",
+        "show_year": "Button that shows the year",
+        "moon_size": "The moon's picture",
+        "moon_size_large": "Large",
+        "moon_size_small": "Small"
+    }
+}
