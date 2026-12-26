@@ -2393,6 +2393,18 @@ function placeDialog(dialog, line) {
   const top = box.top + height <= window.innerHeight - DIALOG_EDGE_PX ? box.top : box.bottom - height;
   dialog.style.top = `${Math.max(top, DIALOG_EDGE_PX)}px`;
 }
+var pressedBeside = /* @__PURE__ */ new WeakSet();
+function closeBeside(event) {
+  const dialog = event.currentTarget;
+  const { clientX: x2, clientY: y3 } = event;
+  const box = dialog.getBoundingClientRect();
+  const beside = event.target === dialog && (x2 < box.left || x2 > box.right || y3 < box.top || y3 > box.bottom);
+  if (event.type === "pointerdown") {
+    pressedBeside[beside ? "add" : "delete"](dialog);
+  } else if (beside && pressedBeside.has(dialog)) {
+    dialog.close();
+  }
+}
 
 // src/size.ts
 var ROW = 56;
@@ -3034,13 +3046,6 @@ var SunAndMoonCard = class extends i4 {
       this.inner = void 0;
       this.renderRoot.querySelector(".cover")?.focus();
     };
-    /** A tap on the backdrop, outside the dialog's box, closes it. */
-    this.dialogClicked = (event) => {
-      const dialog = event.currentTarget;
-      const box = dialog.getBoundingClientRect();
-      const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
-      if (event.target === dialog && outside) dialog.close();
-    };
   }
   static getConfigElement() {
     return document.createElement("sun-and-moon-card-editor");
@@ -3455,7 +3460,7 @@ var SunAndMoonCard = class extends i4 {
             ${this.disc()}
             <span class="look-line-main">${main}</span>
             ${lineRest(rest, this.fit)}
-            <dialog class="look-dialog" @click=${this.dialogClicked} @close=${this.dialogClosed}></dialog>`;
+            <dialog class="look-dialog" @pointerdown=${closeBeside} @click=${closeBeside} @close=${this.dialogClosed}></dialog>`;
   }
   stopFollowing() {
     window.removeEventListener("resize", this.place);

@@ -227,4 +227,19 @@ describe("the line", () => {
         one(element, "dialog").dispatchEvent(new Event("close"));
         expect(one(element, "dialog > *")).toBeNull();
     });
+
+    it("keeps the whole card open when a press in it ends beside it", async () => {
+        const element = await card({ layout: "line" });
+        const dialog = one(element, "dialog") as HTMLDialogElement;
+        one(element, ".cover").click();
+        const inner = one(element, "dialog > sun-and-moon-card") as SunAndMoonCard;
+        await settled(inner);
+        const release = (pressed: HTMLElement) => {
+            pressed.dispatchEvent(new PointerEvent("pointerdown", { clientX: 50, bubbles: true, composed: true }));
+            dialog.dispatchEvent(new MouseEvent("click", { clientX: 50 }));
+            return dialog.open;
+        };
+        expect(release(one(inner, ".look-title"))).toBe(true);
+        expect(release(dialog)).toBe(false);
+    });
 });

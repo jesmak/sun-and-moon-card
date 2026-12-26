@@ -18,6 +18,7 @@ import { Viewer } from "./format";
 import type { HomeAssistant } from "./hass";
 import { browserLanguage, translate } from "./localize/localize";
 import {
+    closeBeside,
     lineRest,
     lookDialog,
     lookHeader,
@@ -628,7 +629,7 @@ export class SunAndMoonCard extends LitElement {
             ${this.disc()}
             <span class="look-line-main">${main}</span>
             ${lineRest(rest, this.fit)}
-            <dialog class="look-dialog" @click=${this.dialogClicked} @close=${this.dialogClosed}></dialog>`;
+            <dialog class="look-dialog" @pointerdown=${closeBeside} @click=${closeBeside} @close=${this.dialogClosed}></dialog>`;
     }
 
     private readonly openWhole = (): void => {
@@ -664,14 +665,6 @@ export class SunAndMoonCard extends LitElement {
         this.renderRoot.querySelector(".look-dialog")?.replaceChildren();
         this.inner = undefined;
         this.renderRoot.querySelector<HTMLElement>(".cover")?.focus();
-    };
-
-    /** A tap on the backdrop, outside the dialog's box, closes it. */
-    private readonly dialogClicked = (event: MouseEvent): void => {
-        const dialog = event.currentTarget as HTMLDialogElement;
-        const box = dialog.getBoundingClientRect();
-        const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
-        if (event.target === dialog && outside) dialog.close();
     };
 
     static get styles(): CSSResultGroup {
