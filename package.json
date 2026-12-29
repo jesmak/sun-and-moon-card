@@ -1,6 +1,6 @@
 {
     "name": "sun-and-moon-card",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Home Assistant dashboard card for the sun and the moon, with their paths across the sky, rise and set times, the day's length and the moon's phases",
     "keywords": [
         "home-assistant",

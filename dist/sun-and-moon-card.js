@@ -1,4 +1,4 @@
-/*! sun-and-moon-card 1.0.0 | MIT License */
+/*! sun-and-moon-card 1.0.1 | MIT License */
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __decorateClass = (decorators, target, key, kind) => {
@@ -604,7 +604,7 @@ function r5(r6) {
 }
 
 // src/const.ts
-var CARD_VERSION = "1.0.0";
+var CARD_VERSION = "1.0.1";
 var TICK_MS = 6e4;
 
 // src/astronomy.ts
@@ -734,11 +734,11 @@ function age(time) {
 }
 function moonFace(time, place) {
   const sunAt = sun(time);
-  const moonAt = moon(time);
+  const moonAt2 = moon(time);
   const sunSeen = seen(sun, time, place);
   const moonSeen = seen(moon, time, place);
-  const apart = Math.acos(cos(moonAt.latitude) * cos(moonAt.longitude - sunAt.longitude)) / RAD;
-  const phase = atan2(sunAt.distance * sin(apart), moonAt.distance - sunAt.distance * cos(apart));
+  const apart = Math.acos(cos(moonAt2.latitude) * cos(moonAt2.longitude - sunAt.longitude)) / RAD;
+  const phase = atan2(sunAt.distance * sin(apart), moonAt2.distance - sunAt.distance * cos(apart));
   const ahead = sunSeen.rightAscension - moonSeen.rightAscension;
   const limb = atan2(
     cos(sunSeen.declination) * sin(ahead),
@@ -1028,6 +1028,12 @@ function moonDisc(radius, face, id) {
         </g>
         <circle r=${radius} fill="none" stroke="#8fa0bd" stroke-opacity="0.35"></circle>`;
 }
+function moonAt(x2, y3, face, id, opacity) {
+  return w`<g transform="translate(${x2},${y3})">
+        <circle r=${DISC} fill=${GROUND}></circle>
+        <g opacity=${opacity}>${moonDisc(DISC, face, id)}</g>
+    </g>`;
+}
 function moonPicture(size, face, id) {
   return w`<svg class="moon" width=${size} height=${size} viewBox="${-size / 2} ${-size / 2} ${size} ${size}" aria-hidden="true">
         ${moonDisc(size / 2 - 0.5, face, id)}
@@ -1155,8 +1161,11 @@ function dayChart({ points, now, times, bodies, pointed }, width, height) {
     (degrees) => w`<line x2=${width} y1=${y3(degrees)} y2=${y3(degrees)} stroke="#fff" stroke-opacity="0.1"></line>${plate(15, y3(degrees), `${degrees}\xB0`, FAINT)}`
   )}
         ${labels("moon", horizon - 12, MOON)}${labels("sun", horizon + 12, SUN)}
-        ${bodies.moon && now.moon > low ? w`<g transform="translate(${nowAt},${round(y3(now.moon))})" opacity=${now.moon < 0 ? 0.5 : 1}>${moonDisc(DISC, now.face, "chart-moon")}</g>` : A}
-        ${bodies.sun && now.sun > low ? w`<circle class=${now.sun < 0 ? "" : "shining"} cx=${nowAt} cy=${round(y3(now.sun))} r="7" fill=${SUN} opacity=${now.sun < 0 ? 0.5 : 1}></circle>` : A}
+        ${bodies.moon && now.moon > low ? moonAt(nowAt, round(y3(now.moon)), now.face, "chart-moon", now.moon < 0 ? 0.5 : 1) : A}
+        ${bodies.sun && now.sun > low ? w`<g transform="translate(${nowAt},${round(y3(now.sun))})">
+                      <circle r="7" fill=${GROUND}></circle>
+                      <circle class=${now.sun < 0 ? "" : "shining"} r="7" fill=${SUN} opacity=${now.sun < 0 ? 0.5 : 1}></circle>
+                  </g>` : A}
         ${pointed === void 0 ? A : cursor(x2(pointed), height)}
     </svg>`;
 }
@@ -1253,7 +1262,7 @@ function compass({ points, solstices, now, bodies, letters }, size) {
   ].map(
     ([x2, y3], index) => w`<text class="letter" x=${x2 * (radius + 9)} y=${y3 * (radius + 9) + 3.8} text-anchor="middle">${letters[index]}</text>`
   )}
-        ${bodies.moon ? w`<g transform="translate(${moonX},${moonY})" opacity=${now.moon.height < 0 ? 0.4 : 1}>${moonDisc(DISC, now.face, "compass-moon")}</g>` : A}
+        ${bodies.moon ? moonAt(moonX, moonY, now.face, "compass-moon", now.moon.height < 0 ? 0.4 : 1) : A}
         ${bodies.sun ? w`<circle cx=${sunX} cy=${sunY} r="7" fill=${now.sun.height < 0 ? GROUND : SUN} stroke=${SUN} stroke-width="1.5"></circle>` : A}
     </svg>`;
 }
@@ -2334,6 +2343,8 @@ var lookDialog = /* @__PURE__ */ (() => i`
             var(--primary-background-color, #fff);
         color: var(--primary-text-color);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        /* The dialog itself takes the focus after a press on nothing in it, and a key then outlines all of it. */
+        outline: none;
         animation: look-dialog-in var(--ha-animation-duration-normal, 250ms) ease;
     }
 
@@ -2389,9 +2400,8 @@ function placeDialog(dialog, line) {
   const width = Math.min(Math.max(box.width, DIALOG_MIN_PX), window.innerWidth - 2 * DIALOG_EDGE_PX);
   dialog.style.width = `${width}px`;
   dialog.style.left = `${Math.min(Math.max(box.left, DIALOG_EDGE_PX), window.innerWidth - width - DIALOG_EDGE_PX)}px`;
-  const height = dialog.offsetHeight;
-  const top = box.top + height <= window.innerHeight - DIALOG_EDGE_PX ? box.top : box.bottom - height;
-  dialog.style.top = `${Math.max(top, DIALOG_EDGE_PX)}px`;
+  const lowest = window.innerHeight - dialog.offsetHeight - DIALOG_EDGE_PX;
+  dialog.style.top = `${Math.max(Math.min(box.top, lowest), DIALOG_EDGE_PX)}px`;
 }
 var pressedBeside = /* @__PURE__ */ new WeakSet();
 function closeBeside(event) {

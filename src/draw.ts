@@ -53,6 +53,14 @@ function moonDisc(radius: number, face: Face, id: string): SVGTemplateResult {
         <circle r=${radius} fill="none" stroke="#8fa0bd" stroke-opacity="0.35"></circle>`;
 }
 
+/** The moon at a place on a drawing, dimmed below the horizon. The circle under it keeps the lines behind it from showing through. */
+function moonAt(x: number, y: number, face: Face, id: string, opacity: number): SVGTemplateResult {
+    return svg`<g transform="translate(${x},${y})">
+        <circle r=${DISC} fill=${GROUND}></circle>
+        <g opacity=${opacity}>${moonDisc(DISC, face, id)}</g>
+    </g>`;
+}
+
 /** The moon as a picture of its own. */
 export function moonPicture(size: number, face: Face, id: string): SVGTemplateResult {
     return svg`<svg class="moon" width=${size} height=${size} viewBox="${-size / 2} ${-size / 2} ${size} ${size}" aria-hidden="true">
@@ -230,14 +238,13 @@ export function dayChart({ points, now, times, bodies, pointed }: DayDrawing, wi
                     svg`<line x2=${width} y1=${y(degrees)} y2=${y(degrees)} stroke="#fff" stroke-opacity="0.1"></line>${plate(15, y(degrees), `${degrees}°`, FAINT)}`,
             )}
         ${labels("moon", horizon - 12, MOON)}${labels("sun", horizon + 12, SUN)}
-        ${
-            bodies.moon && now.moon > low
-                ? svg`<g transform="translate(${nowAt},${round(y(now.moon))})" opacity=${now.moon < 0 ? 0.5 : 1}>${moonDisc(DISC, now.face, "chart-moon")}</g>`
-                : nothing
-        }
+        ${bodies.moon && now.moon > low ? moonAt(nowAt, round(y(now.moon)), now.face, "chart-moon", now.moon < 0 ? 0.5 : 1) : nothing}
         ${
             bodies.sun && now.sun > low
-                ? svg`<circle class=${now.sun < 0 ? "" : "shining"} cx=${nowAt} cy=${round(y(now.sun))} r="7" fill=${SUN} opacity=${now.sun < 0 ? 0.5 : 1}></circle>`
+                ? svg`<g transform="translate(${nowAt},${round(y(now.sun))})">
+                      <circle r="7" fill=${GROUND}></circle>
+                      <circle class=${now.sun < 0 ? "" : "shining"} r="7" fill=${SUN} opacity=${now.sun < 0 ? 0.5 : 1}></circle>
+                  </g>`
                 : nothing
         }
         ${pointed === undefined ? nothing : cursor(x(pointed), height)}
@@ -389,11 +396,7 @@ export function compass({ points, solstices, now, bodies, letters }: CompassDraw
             ([x, y], index) =>
                 svg`<text class="letter" x=${x * (radius + 9)} y=${y * (radius + 9) + 3.8} text-anchor="middle">${letters[index]}</text>`,
         )}
-        ${
-            bodies.moon
-                ? svg`<g transform="translate(${moonX},${moonY})" opacity=${now.moon.height < 0 ? 0.4 : 1}>${moonDisc(DISC, now.face, "compass-moon")}</g>`
-                : nothing
-        }
+        ${bodies.moon ? moonAt(moonX, moonY, now.face, "compass-moon", now.moon.height < 0 ? 0.4 : 1) : nothing}
         ${
             bodies.sun
                 ? svg`<circle cx=${sunX} cy=${sunY} r="7" fill=${now.sun.height < 0 ? GROUND : SUN} stroke=${SUN} stroke-width="1.5"></circle>`
