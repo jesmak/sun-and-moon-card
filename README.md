@@ -48,8 +48,8 @@ lit from the other side.
 
 ### With the Marketplace
 
-1. Open Settings › Marketplace, choose Add from link and paste `https://github.com/jesmak/sun-and-moon-card`
-2. Open Sun and moon card in the Marketplace and choose Install
+1. Open Settings › Marketplace and search for Sun and moon card
+2. Open it and choose Install
 3. Refresh your browser
 
 ### Manual
@@ -279,6 +279,6 @@ MIT, see [LICENSE](LICENSE).
 [release-date-shield]: https://img.shields.io/github/release-date/jesmak/sun-and-moon-card?style=for-the-badge
 [releases]: https://github.com/jesmak/sun-and-moon-card/releases
 [downloads-shield]: https://img.shields.io/github/downloads/jesmak/sun-and-moon-card/total.svg?style=for-the-badge
-[marketplace-shield]: https://img.shields.io/badge/Marketplace-Custom-orange.svg?style=for-the-badge
+[marketplace-shield]: https://img.shields.io/badge/Marketplace-Default-green.svg?style=for-the-badge
 [marketplace]: https://my.home-assistant.io/redirect/marketplace_repository/?owner=jesmak&repository=sun-and-moon-card&category=plugin
 [license-shield]: https://img.shields.io/github/license/jesmak/sun-and-moon-card.svg?style=for-the-badge
